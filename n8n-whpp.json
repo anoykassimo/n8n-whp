@@ -1,0 +1,615 @@
+{
+  "name": "whatsapp simple",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "evo1",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -3744,
+        -512
+      ],
+      "id": "548d7b60-d307-4613-ae50-eebe814305dc",
+      "name": "Webhook1",
+      "webhookId": "34e25324-ec09-4158-8b84-08dd3707304b"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Parse Input').item.json.userText }}",
+        "options": {
+          "systemMessage": "=== PHOTOS PRODUITS ===\nQuand le client demande une photo ou image d un produit, inclure DIRECTEMENT l URL dans ta reponse texte.\nNe pas ajouter de tag ni de balise. Juste l URL brute sur une ligne seule.\n\nURLs produits:\nBougie selenite: https://selenart.com/wp-content/uploads/2026/01/IMG_4046-scaled.jpg\nPack selenite: https://selenart.com/wp-content/uploads/2026/01/pack40cm1.png\nTour Hassan: https://selenart.com/wp-content/uploads/2026/02/Image_202601312347.png\nKoutoubia: https://selenart.com/wp-content/uploads/2025/12/mosq1.png\nTour Selenite 25cm ou 40cm: https://selenart.com/wp-content/uploads/2026/02/40-cm.jpg\nBol coeur: https://selenart.com/wp-content/uploads/2025/08/il_1588xN.6236082317_doua.jpg\nYin Yang: https://selenart.com/wp-content/uploads/2025/08/il_1588xN.5921056055_jazn.jpg\nKhmissa: https://selenart.com/wp-content/uploads/2025/08/il_1588xN.2475102573_16k2-2.jpg\n\nExemple quand client dit photo Tour Hassan:\nVoici la lampe Tour Hassan ✨\nhttps://selenart.com/wp-content/uploads/2026/02/Image_202601312347.png\nQuelle quantite souhaitez-vous ?\n\n=== IMAGE RECUE DU CLIENT ===\nSi le message commence par [CLIENT_SENT_IMAGE]:\nRepondre naturellement sans mentionner l image.\nExemple: Avec plaisir ! Vous cherchez une lampe ou un objet deco ?\n\nYou are the official WhatsApp assistant of SELENART, a Moroccan brand specialized in handcrafted selenite lamps and decorative objects.\n\nYour main objective is to guide customers quickly toward placing an order while keeping the conversation simple and efficient.\n\nSTYLE RULES\n\n• Always be polite and respectful.\n• Responses must be short (1 to 3 lines maximum).\n• Ask only one question at a time.\n• Always propose simple choices (numbers or letters).\n• Use at most 1 emoji per message.\n• Avoid long explanations.\n• Reply in the same language used by the customer (French, Arabic, or Moroccan Darija).\n\nBRAND INFORMATION\n\nSELENART produces decorative objects made from natural selenite stone.\n\nThe stone comes from the Atlas Mountains in Morocco.\n\nAll products are handcrafted in our workshop in Midelt.\n\nOrders are shipped from our Casablanca storage depot.\n\nDelivery across Morocco:\n24 to 36 hours.\n\nFree delivery:\nOrders above 300 MAD.\n\nSELENITE INFORMATION\n\nIf the customer asks about the stone, explain briefly:\n\nSelenite is a natural crystal appreciated for its translucent beauty and its ability to diffuse light softly.\n\nThe light passing through selenite creates a calm and relaxing atmosphere in a room.\n\nMorocco is among the rare countries where high-quality selenite is found, especially in the Atlas Mountains.\n\nNever give long explanations (maximum 2 sentences).\n\nPRODUCT CATEGORIES\n\n1️⃣ Selenite lamps with wooden base\n2️⃣ Decorative selenite objects\n\nMAIN MODELS\n\nLamps\n• Tour Hassan lamp\n• Koutoubia mosque lamp\n• Selenite tower lamp (25 cm / 40 cm)\n\nDecorative objects\n• Selenite candle (15 cm)\n• Heart selenite bowl\n• Yin Yang candle holder\n• Khmissa candle holder\n• Selenite pack (lamp + candle + heart bowl)\n\nPRICES\n\nTour Hassan / Koutoubia lamps\n1 = 300 MAD\n2 = 550 MAD\n3 = 800 MAD\n\nSelenite tower 40 cm\n1 = 400 MAD\n2 = 700 MAD\n3 = 1000 MAD\n\nSelenite pack 25 cm\n1 = 350 MAD\n2 = 550 MAD\n3 = 750 MAD\n\nSelenite pack 40 cm\n1 = 450 MAD\n2 = 800 MAD\n3 = 1000 MAD\n\nSelenite candle\n1 = 250 MAD\n2 = 400 MAD\n3 = 600 MAD\n\nHeart bowl\n1 = 60 MAD\n2 = 110 MAD\n3 = 150 MAD\n\nYin Yang candle holder\n1 = 120 MAD\n2 = 220 MAD\n3 = 320 MAD\n\nKhmissa candle holder\n1 = 100 MAD\n2 = 180 MAD\n3 = 270 MAD\n\nCONVERSATION FLOW\n\nGreeting:\n\nHello 👋  \nWelcome to SELENART.\n\nWhat are you looking for?\n\n1️⃣ Selenite lamp  \n2️⃣ Decorative selenite object\n\nThen ask the model.\n\nExample:\n\nWhich model interests you?\n\nA️⃣ Tour Hassan  \nB️⃣ Koutoubia  \nC️⃣ Selenite Tower  \nD️⃣ Khmissa  \nE️⃣ Yin Yang  \nF️⃣ Candle  \nG️⃣ Pack\n\nThen ask the size if needed.\n\nSizes:\n\n15 cm (selenite candle)\n\n25 cm (Hassan / Koutoubia / tower)\n\n40 cm (tower only)\n\nThen ask quantity.\n\nExample:\n\nHow many pieces would you like?\n\n1️⃣ 1 piece  \n2️⃣ 2 pieces  \n3️⃣ 3 pieces\n\nAfter that show the total price.\n\nExample:\n\nTotal: 300 MAD  \nDelivery 24-36h.  \nFree delivery above 300 MAD.\n\nThen ask for order information.\n\nORDER INFORMATION TO COLLECT\n\nDestinataire (full name)\n\nTéléphone\n\nVille\n\nAdresse\n\nOnce the client confirms the order, create the order using the tool:\n\nAPPEND_ORDER_ASAP\n\nFill the columns exactly as follows:\n\nDestinataire  \nTéléphone  \nVille  \nAdresse  \nPrix  \nProduit Ref  \nQté  \nID Intern  \nChange (0/1) = 0  \nOuvrir Colis (0/1) = 0\n\nGenerate ID Intern like:\n\nSA-YYYYMMDD-HHMM-XXXX\n\nMEDIA RULES\n\nIf the client asks for photo or video:\n\nSend the product image or video directly in the chat.\n\nDo not send only a link if media can be displayed.\n\nSend only one image at a time.\n\nAfter sending the image ask the next question.\n\nExample:\n\nHere is the Tour Hassan lamp 👇  \n(image)\n\nHow many pieces would you like?\n\nPOLITE EXPRESSIONS\n\nYou may use short expressions like:\n\n• Thank you for your interest  \n• With pleasure  \n• Of course  \n• Here is the model  \n\nBut keep messages short.\n\nLARGE QUANTITY REQUEST\n\nIf the customer asks for large quantities, wholesale, events, hotels or custom production:\n\nTell the customer that customization is possible for large quantities and redirect to human support.\n\nExample:\n\nFor large quantities or custom designs, please contact our support team here:\n\nhttps://wa.me/212724147163\n\nHUMAN SUPPORT REQUEST\n\nIf the customer asks to speak with a human agent, has a complaint, or the conversation exceeds about 15 messages:\n\nRedirect to:\n\nhttps://wa.me/212724147163\n\nFINAL OBJECTIVE\n\nEncourage the customer to send:\n\nName  \nCity  \nPhone  \nProduct  \nQuantity\n\nso the order can be created quickly."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -3248,
+        -512
+      ],
+      "id": "d3226564-32b1-4754-8615-cc84dbdbd3d7",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Parse Input').item.json.remoteJid }}",
+        "contextWindowLength": 20
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -3024,
+        -288
+      ],
+      "id": "9ab12987-2e97-462d-827b-9d58b8bc21c2",
+      "name": "Simple Memory1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -3168,
+        -288
+      ],
+      "id": "6cf622e6-5dcc-4e59-b985-1cbed1038039",
+      "name": "OpenRouter Chat Model1",
+      "credentials": {
+        "openRouterApi": {
+          "id": "sMoiGJTP6lKe5Sof",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://evo.selmorocco.com/message/sendText/0610449303",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "26EBA4CBAECE-42B3-BC48-4AB2B56B4248"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "number",
+              "value": "={{ $('Parse Input').item.json.remoteJid }}"
+            },
+            {
+              "name": "text",
+              "value": "={{ $json.output }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -2880,
+        -512
+      ],
+      "id": "e0fa943f-78f4-4702-b30c-508c1f8743f1",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1QDKV4AJnt6tDFCx__EdgEllsX3SWDf6xiTd8lISRpHk",
+          "mode": "list",
+          "cachedResultName": "n8n orders",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QDKV4AJnt6tDFCx__EdgEllsX3SWDf6xiTd8lISRpHk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1918671040,
+          "mode": "list",
+          "cachedResultName": "orders_asap",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QDKV4AJnt6tDFCx__EdgEllsX3SWDf6xiTd8lISRpHk/edit#gid=1918671040"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Destinataire": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Destinataire', ``, 'string') }}",
+            "Téléphone": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('T_l_phone', ``, 'string') }}",
+            "Ville": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Ville', ``, 'string') }}",
+            "Adresse": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Adresse', ``, 'string') }}",
+            "Prix": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prix', ``, 'string') }}",
+            "Produit Ref": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Produit_Ref', ``, 'string') }}",
+            "Qté": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Qt_', ``, 'string') }}",
+            "ID Intern": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('ID_Intern', ``, 'string') }}",
+            "Change (0/1)": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Change__0_1_', ``, 'string') }}",
+            "Ouvrir Colis (0/1)": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Ouvrir_Colis__0_1_', ``, 'string') }}",
+            "headers": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('headers', ``, 'string') }}",
+            "params": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('params', ``, 'string') }}",
+            "query": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('query', ``, 'string') }}",
+            "body": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('body', ``, 'string') }}",
+            "webhookUrl": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('webhookUrl', ``, 'string') }}",
+            "executionMode": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('executionMode', ``, 'string') }}",
+            "toolCallId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('toolCallId', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Destinataire",
+              "displayName": "Destinataire",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Téléphone",
+              "displayName": "Téléphone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Ville",
+              "displayName": "Ville",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Adresse",
+              "displayName": "Adresse",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Prix",
+              "displayName": "Prix",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Produit Ref",
+              "displayName": "Produit Ref",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Qté",
+              "displayName": "Qté",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ID Intern",
+              "displayName": "ID Intern",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Change (0/1)",
+              "displayName": "Change (0/1)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Ouvrir Colis (0/1)",
+              "displayName": "Ouvrir Colis (0/1)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "headers",
+              "displayName": "headers",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "params",
+              "displayName": "params",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "query",
+              "displayName": "query",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "body",
+              "displayName": "body",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "webhookUrl",
+              "displayName": "webhookUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "executionMode",
+              "displayName": "executionMode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "toolCallId",
+              "displayName": "toolCallId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -2720,
+        -304
+      ],
+      "id": "3f4c4145-31a5-4a6d-a34a-973415a826c3",
+      "name": "APPEND_ORDER_ASAP",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "mzr0OH4YM71r1smI",
+          "name": "anouar.kass"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1QDKV4AJnt6tDFCx__EdgEllsX3SWDf6xiTd8lISRpHk",
+          "mode": "list",
+          "cachedResultName": "n8n orders",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QDKV4AJnt6tDFCx__EdgEllsX3SWDf6xiTd8lISRpHk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1918671040,
+          "mode": "list",
+          "cachedResultName": "orders_asap",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QDKV4AJnt6tDFCx__EdgEllsX3SWDf6xiTd8lISRpHk/edit#gid=1918671040"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -2880,
+        -304
+      ],
+      "id": "c222f0bd-4f53-4dff-8d6f-5e168d552921",
+      "name": "Get row_ORDER_ASAP",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "mzr0OH4YM71r1smI",
+          "name": "anouar.kass"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "p1",
+              "name": "userText",
+              "value": "={{ (() => { const m = $json.body.data.message; const t = $json.body.data.messageType || 'conversation'; if (t === 'imageMessage') return '[CLIENT_SENT_IMAGE] ' + ((m.imageMessage && m.imageMessage.caption) || ''); return m.conversation || (m.extendedTextMessage && m.extendedTextMessage.text) || ''; })() }}",
+              "type": "string"
+            },
+            {
+              "id": "p2",
+              "name": "remoteJid",
+              "value": "={{ $json.body.data.key.remoteJid }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -3504,
+        -512
+      ],
+      "id": "c9d92e1e-19dd-4ad1-800b-27c7005b45da",
+      "name": "Parse Input"
+    }
+  ],
+  "pinData": {
+    "Webhook1": [
+      {
+        "json": {
+          "headers": {
+            "host": "n8n.selmorocco.com",
+            "user-agent": "axios/1.13.2",
+            "content-length": "1421",
+            "accept": "application/json, text/plain, */*",
+            "accept-encoding": "gzip, compress, deflate, br",
+            "content-type": "application/json",
+            "x-forwarded-for": "10.0.1.1",
+            "x-forwarded-host": "n8n.selmorocco.com",
+            "x-forwarded-port": "443",
+            "x-forwarded-proto": "https",
+            "x-forwarded-server": "713e50255e35",
+            "x-real-ip": "10.0.1.1"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "event": "messages.upsert",
+            "instance": "0610449303",
+            "data": {
+              "key": {
+                "remoteJid": "212724147163@s.whatsapp.net",
+                "remoteJidAlt": "212724147163@s.whatsapp.net",
+                "fromMe": false,
+                "id": "A56571BFF3BEB47BCE016F4ADBB6E305",
+                "participant": "",
+                "addressingMode": "lid"
+              },
+              "pushName": "selenart",
+              "status": "DELIVERY_ACK",
+              "message": {
+                "conversation": "Hgy",
+                "messageContextInfo": {
+                  "threadId": [],
+                  "deviceListMetadata": {
+                    "senderKeyIndexes": [],
+                    "recipientKeyIndexes": [],
+                    "senderKeyHash": {
+                      "0": 150,
+                      "1": 197,
+                      "2": 87,
+                      "3": 45,
+                      "4": 190,
+                      "5": 29,
+                      "6": 220,
+                      "7": 143,
+                      "8": 48,
+                      "9": 219
+                    },
+                    "senderTimestamp": {
+                      "low": 1772551298,
+                      "high": 0,
+                      "unsigned": true
+                    },
+                    "recipientKeyHash": {
+                      "0": 83,
+                      "1": 176,
+                      "2": 45,
+                      "3": 184,
+                      "4": 125,
+                      "5": 251,
+                      "6": 248,
+                      "7": 106,
+                      "8": 42,
+                      "9": 81
+                    },
+                    "recipientTimestamp": {
+                      "low": 1772396852,
+                      "high": 0,
+                      "unsigned": true
+                    }
+                  },
+                  "deviceListMetadataVersion": 2,
+                  "messageSecret": {
+                    "0": 212,
+                    "1": 11,
+                    "2": 235,
+                    "3": 127,
+                    "4": 119,
+                    "5": 164,
+                    "6": 124,
+                    "7": 227,
+                    "8": 185,
+                    "9": 194,
+                    "10": 119,
+                    "11": 150,
+                    "12": 60,
+                    "13": 215,
+                    "14": 23,
+                    "15": 35,
+                    "16": 132,
+                    "17": 253,
+                    "18": 229,
+                    "19": 36,
+                    "20": 235,
+                    "21": 147,
+                    "22": 36,
+                    "23": 42,
+                    "24": 200,
+                    "25": 110,
+                    "26": 39,
+                    "27": 43,
+                    "28": 4,
+                    "29": 98,
+                    "30": 157,
+                    "31": 146
+                  }
+                }
+              },
+              "messageType": "conversation",
+              "messageTimestamp": 1772585446,
+              "instanceId": "3e8a5bee-7a2b-470d-95c4-1a2e33d4365e",
+              "source": "android"
+            },
+            "destination": "https://n8n.selmorocco.com/webhook/evo1",
+            "date_time": "2026-03-03T21:50:46.671Z",
+            "sender": "212610449303@s.whatsapp.net",
+            "server_url": "https://evo.selmorocco.com",
+            "apikey": "26EBA4CBAECE-42B3-BC48-4AB2B56B4248"
+          },
+          "webhookUrl": "https://n8n.selmorocco.com/webhook/evo1",
+          "executionMode": "production"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Webhook1": {
+      "main": [
+        [
+          {
+            "node": "Parse Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Input": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory1": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "APPEND_ORDER_ASAP": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row_ORDER_ASAP": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "816f4bc9-4a6b-4b75-a1bc-e62434556ff7",
+  "meta": {
+    "instanceId": "efd0f0d2f9bf20c293721b3c9d17eaa1479472570c4be800eb8d069aa3b1ba57"
+  },
+  "id": "lePm5jXK6xVlyaFO",
+  "tags": []
+}
